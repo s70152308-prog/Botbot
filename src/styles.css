@@ -1,112 +1,90 @@
 :root {
-  --bg: #3a0d1c;
-  --panel: #54182b;
-  --line: #7a2a41;
-  --gold: #ffc247;
-  --text: #fff4e2;
-  --muted: #e0b3ae;
+  --red: #c81e1e;
+  --green: #1f7a3d;
+  --ink: #26211f;
+  --muted: #6b625e;
+  --line: #e9e4e1;
+  --soft: #f5f1ef;
 }
 
 * { box-sizing: border-box; margin: 0; }
 
-html, body, #root { height: 100%; overflow: hidden; }
-
 body {
-  background: radial-gradient(circle at 50% 48%, #7d2038, var(--bg) 62%);
-  color: var(--text);
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  user-select: none;
-  -webkit-user-select: none;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.35 'Segoe UI', system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
-button { font: inherit; color: inherit; border: none; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+button, input { font: inherit; color: inherit; }
+button { border: none; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
+small { display: block; color: var(--muted); font-size: 14px; }
+.muted { color: var(--muted); font-size: 15px; }
+.grow { flex: 1; min-width: 0; }
+.pizza { display: block; width: 100%; }
 
-.game {
-  height: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 14px 16px 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
+/* Шапка с большой пиццей */
+header { background: var(--red); color: #fff; overflow: hidden; }
+header > div { position: relative; z-index: 1; width: 58%; }
+header { position: relative; max-width: 560px; margin: 0 auto; min-height: 210px; padding: 34px 20px; }
+header h1 { font-size: 42px; margin-bottom: 14px; }
+header .hero { position: absolute; width: 290px; right: -110px; top: -30px; animation: spin 120s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
 
-/* Верх: игрок, уровень, монеты */
-.top { width: 100%; display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
-.player { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.income { color: var(--gold); white-space: nowrap; }
+/* Меню */
+main { max-width: 560px; margin: 0 auto; padding: 26px 20px 110px; }
+main h2 { font-size: 26px; margin-bottom: 6px; }
+main .card ~ h2 { margin-top: 30px; }
+.card { display: flex; align-items: center; gap: 16px; width: 100%; padding: 14px 0; text-align: left;
+        border-bottom: 1px solid var(--line); }
+.card > .pizza { width: 112px; flex: none; transition: transform 0.25s; }
+.card:active > .pizza { transform: rotate(20deg); }
+.card b { font-size: 18px; }
+.price { display: inline-flex; align-items: center; min-height: 36px; margin-top: 8px; padding: 0 14px; border-radius: 18px;
+         background: var(--soft); color: var(--red); font-weight: 700; white-space: nowrap; }
+.small .price { min-height: 44px; margin: 0; border-radius: 22px; }
+.icon { font-size: 36px; }
 
-.coins { display: flex; align-items: center; gap: 10px; font-size: 42px; font-weight: 800;
-         line-height: 1.1; font-variant-numeric: tabular-nums; }
-.coin { width: 36px; height: 36px; border-radius: 50%; background: var(--gold);
-        border: 4px solid #d98f1b; }
+/* Кнопка корзины внизу */
+.bar { position: fixed; inset: auto 0 0; padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+       background: #fff; border-top: 1px solid var(--line); }
+.main-button { display: flex; justify-content: center; gap: 24px; width: 100%; max-width: 520px; min-height: 54px;
+               margin: 0 auto; padding: 0 22px; align-items: center; border-radius: 27px; background: var(--green);
+               color: #fff; font-size: 17px; font-weight: 700; }
+.bar .main-button { justify-content: space-between; }
 
-.level { width: 100%; font-size: 14px; }
-.level-text { display: flex; justify-content: space-between; color: var(--muted); }
-.track { height: 8px; margin-top: 5px; border-radius: 4px; background: var(--panel); overflow: hidden; }
-.track div { height: 100%; width: 0; border-radius: 4px; background: var(--gold); }
+/* Окна пиццы и корзины */
+.sheet { width: 100%; max-width: 560px; max-height: 94%; margin: auto auto 0; padding: 24px 20px 26px; border: none;
+         border-radius: 26px 26px 0 0; background: #fff; color: var(--ink); overflow-x: hidden; }
+.sheet::backdrop { background: rgb(38 33 31 / 0.6); }
+.sheet h2 { font-size: 28px; margin-bottom: 6px; padding-right: 50px; }
+.sheet h3 { font-size: 17px; margin: 18px 0 10px; }
+.close { position: absolute; z-index: 1; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%;
+         background: var(--soft); font-size: 24px; line-height: 1; }
+.plate { width: min(68vw, 34vh, 270px); margin: 0 auto 18px; }
+.sized { transition: transform 0.25s; }
+.sizes { display: flex; gap: 4px; margin-top: 16px; padding: 4px; border-radius: 24px; background: var(--soft); }
+.sizes button { flex: 1; min-height: 44px; border-radius: 20px; font-weight: 600; }
+.sizes [aria-pressed='true'] { background: var(--ink); color: #fff; }
+.extras { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.extras button { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 2px solid var(--line); }
+.extras [aria-pressed='true'] { border-color: var(--green); background: #e6f3ea; font-weight: 600; }
 
-/* Хомяк */
-.stage { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
-.hero {
-  width: min(72vw, 44vh, 320px);
-  aspect-ratio: 1;
-  padding: 0;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 8px solid #d98f1b;
-  box-shadow: 0 10px 0 #a5620c;
-  touch-action: none;       /* чтобы можно было тапать несколькими пальцами */
-  transition: transform 0.06s, box-shadow 0.06s;
-}
-.hero.pressed { transform: translateY(6px) scale(0.97); box-shadow: 0 4px 0 #a5620c; }
-.hero svg { display: block; width: 100%; height: 100%; pointer-events: none; }
-
-/* Вылетающие «+1» */
-.plus {
-  position: fixed;
-  z-index: 5;
-  font-size: 32px;
-  font-weight: 800;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  animation: fly 0.8s ease-out forwards;
-}
-@keyframes fly { to { transform: translate(-50%, -140px); opacity: 0; } }
-
-/* Низ: энергия и магазин */
-.bottom { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.energy { font-weight: 600; font-variant-numeric: tabular-nums; }
-.open-shop { padding: 14px 22px; border-radius: 14px; background: var(--gold); color: #3a0d1c; font-weight: 700; }
-
-/* Магазин */
-dialog {
-  width: 100%;
-  max-width: 480px;
-  max-height: 85%;
-  margin: auto auto 0;
-  padding: 18px 16px 24px;
-  border: none;
-  border-radius: 22px 22px 0 0;
-  background: var(--panel);
-  color: var(--text);
-}
-dialog::backdrop { background: rgb(0 0 0 / 0.55); }
-.shop-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.shop-head h2 { font-size: 21px; }
-.close-shop { width: 44px; height: 44px; border-radius: 12px; background: var(--line); font-size: 22px; }
-.item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-.item .icon { font-size: 30px; }
-.item .info { flex: 1; min-width: 0; line-height: 1.3; }
-.item small { display: block; color: var(--muted); font-size: 14px; }
-.buy { min-width: 92px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--gold);
-       color: #3a0d1c; font-weight: 700; }
-.buy:disabled { background: var(--line); color: var(--muted); cursor: default; }
+.line { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.stepper { display: flex; align-items: center; border-radius: 22px; background: var(--soft); font-weight: 700; }
+.stepper button { width: 44px; height: 44px; font-size: 22px; }
+.stepper span { min-width: 20px; text-align: center; }
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 5px; font-size: 15px; font-weight: 600; }
+input { width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--line); border-radius: 14px;
+        background: #fff; font-size: 16px; font-weight: 400; }
+.total { display: flex; justify-content: space-between; }
+.big { font-size: 22px; font-weight: 800; }
+.error { padding: 12px 14px; border-radius: 14px; background: #fde8e6; color: #8f1b16; }
 
 @media (prefers-reduced-motion: reduce) {
-  .plus { animation-duration: 0.01s; }
-  .hero { transition: none; }
+  header .hero { animation: none; }
+  .sized, .card > .pizza { transition: none; }
 }

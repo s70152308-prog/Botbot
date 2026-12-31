@@ -1,20 +1,42 @@
-// Настройки игры: меняй смело!
+// Настройки пиццерии: меняй смело!
 
-export const UPGRADES = {
-  paw: { icon: '🐾', name: 'Сильная лапа', info: '+1 монета за тап', price: 50 },
-  battery: { icon: '🔋', name: 'Батарейка', info: '+250 к запасу энергии', price: 100 },
-  tea: { icon: '🍵', name: 'Чайхана', info: '+1 монета в секунду', price: 200 },
-  plov: { icon: '🍚', name: 'Плов-центр', info: '+5 монет в секунду', price: 900 },
+export const SHOP = {
+  name: 'Пицца Памир',
+  info: 'Доставка и самовывоз',
+  currency: 'сом.',
+  delivery: 10, // цена доставки
+  freeFrom: 150, // от этой суммы доставка бесплатная
 }
 
-export const LEVELS = [
-  { name: 'Малыш', from: 0 },
-  { name: 'Торговец', from: 500 },
-  { name: 'Хозяин лавки', from: 5000 },
-  { name: 'Богач', from: 25000 },
-  { name: 'Король Памира', from: 100000 },
+// Размеры пиццы. plus: сколько добавить к цене, scale: размер картинки
+export const SIZES = [
+  { id: 's', name: '25 см', plus: 0, scale: 0.74 },
+  { id: 'm', name: '30 см', plus: 15, scale: 0.87 },
+  { id: 'l', name: '35 см', plus: 30, scale: 1 },
 ]
 
-export const PRICE_GROWTH = 1.6 // во сколько раз дорожает каждая покупка
-export const ENERGY_PER_SECOND = 3 // как быстро возвращается энергия
-export const OFFLINE_LIMIT = 3 * 3600 // пока игра закрыта, доход копится не больше 3 часов
+// Добавки. id совпадает с рисунком в components/Pizza.jsx
+export const EXTRAS = [
+  { id: 'mushroom', name: 'Грибы', price: 6 },
+  { id: 'olive', name: 'Маслины', price: 5 },
+  { id: 'pepper', name: 'Перец', price: 5 },
+  { id: 'tomato', name: 'Помидоры', price: 5 },
+  { id: 'chicken', name: 'Курица', price: 9 },
+]
+
+// Пиццы. toppings: что нарисовать сверху
+export const PIZZAS = [
+  { id: 'margarita', name: 'Маргарита', info: 'Томатный соус, моцарелла, помидоры, базилик', price: 45, toppings: ['tomato', 'basil'] },
+  { id: 'pepperoni', name: 'Пепперони', info: 'Говяжья пепперони, моцарелла, томатный соус', price: 55, toppings: ['pepperoni'] },
+  { id: 'chicken', name: 'Курица с грибами', info: 'Курица, шампиньоны, моцарелла, зелень', price: 58, toppings: ['chicken', 'mushroom', 'basil'] },
+  { id: 'pamir', name: 'Памирская', info: 'Говядина, перец, помидоры, маслины', price: 65, toppings: ['pepperoni', 'pepper', 'tomato', 'olive'] },
+  { id: 'veggie', name: 'Овощная', info: 'Перец, грибы, помидоры, маслины, базилик', price: 48, toppings: ['pepper', 'mushroom', 'tomato', 'olive', 'basil'] },
+]
+
+// Остальное меню
+export const OTHER = [
+  { id: 'fries', icon: '🍟', name: 'Картофель фри', info: '150 г', price: 15 },
+  { id: 'salad', icon: '🥗', name: 'Овощной салат', info: '200 г', price: 18 },
+  { id: 'cola', icon: '🥤', name: 'Кола', info: '0,5 л', price: 8 },
+  { id: 'tea', icon: '🍵', name: 'Зелёный чай', info: 'Чайник', price: 6 },
+]

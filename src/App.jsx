@@ -1,42 +1,75 @@
-import { useRef } from 'react'
-import Hamster from './components/Hamster.jsx'
-import Level from './components/Level.jsx'
-import Shop from './components/Shop.jsx'
-import { playerName } from './telegram.js'
-import { maxEnergy, perSecond, perTap, useGame } from './useGame.js'
+import { useState } from 'react'
+import Builder from './components/Builder.jsx'
+import Cart from './components/Cart.jsx'
+import Pizza from './components/Pizza.jsx'
+import { OTHER, PIZZAS, SHOP } from './settings.js'
+import { vibrate } from './telegram.js'
+import { countOf, money, sumOf, useCart } from './useCart.js'
 
 export default function App() {
-  const { game, tap, buy } = useGame()
-  const shop = useRef(null)
+  const { cart, add, remove } = useCart()
+  const [pizza, setPizza] = useState(null) // какая пицца открыта
+  const [cartOpen, setCartOpen] = useState(false)
+
+  function addItem(item) {
+    vibrate()
+    add(item)
+  }
 
   return (
     <>
-      <main className="game">
-        <div className="top">
-          <span className="player">{playerName}</span>
-          <span className="income">+{perSecond(game).toLocaleString('ru-RU')} в секунду</span>
+      <header>
+        <div>
+          <h1>{SHOP.name}</h1>
+          <p>{SHOP.info}</p>
+          <p>От {money(SHOP.freeFrom)} привезём бесплатно</p>
         </div>
+        <Pizza className="hero" toppings={['pepperoni', 'olive', 'basil']} />
+      </header>
 
-        <div className="coins">
-          <span className="coin" />
-          <span>{game.coins.toLocaleString('ru-RU')}</span>
-        </div>
-
-        <Level total={game.total} />
-
-        <Hamster amount={perTap(game)} canTap={game.energy >= 1} onTap={tap} />
-
-        <div className="bottom">
-          <span className="energy">
-            ⚡ {game.energy} / {maxEnergy(game)}
-          </span>
-          <button className="open-shop" onClick={() => shop.current.showModal()}>
-            Улучшения
+      <main>
+        <h2>Пицца</h2>
+        {PIZZAS.map((item) => (
+          <button className="card" key={item.id} onClick={() => setPizza(item)}>
+            <Pizza toppings={item.toppings} />
+            <span className="grow">
+              <b>{item.name}</b>
+              <small>{item.info}</small>
+              <span className="price">от {money(item.price)}</span>
+            </span>
           </button>
-        </div>
+        ))}
+
+        <h2>Закуски и напитки</h2>
+        {OTHER.map((item) => (
+          <div className="card small" key={item.id}>
+            <span className="icon">{item.icon}</span>
+            <span className="grow">
+              <b>{item.name}</b>
+              <small>{item.info}</small>
+            </span>
+            <button
+              className="price"
+              aria-label={`В корзину: ${item.name}, ${money(item.price)}`}
+              onClick={() => addItem({ key: item.id, name: item.name, info: item.info, price: item.price })}
+            >
+              {money(item.price)}
+            </button>
+          </div>
+        ))}
       </main>
 
-      <Shop ref={shop} game={game} onBuy={buy} />
+      {cart.length > 0 && (
+        <div className="bar">
+          <button className="main-button" onClick={() => setCartOpen(true)}>
+            <span>Корзина: {countOf(cart)}</span>
+            <span>{money(sumOf(cart))}</span>
+          </button>
+        </div>
+      )}
+
+      {pizza && <Builder pizza={pizza} onAdd={addItem} onClose={() => setPizza(null)} />}
+      {cartOpen && <Cart cart={cart} onAdd={addItem} onRemove={remove} onClose={() => setCartOpen(false)} />}
     </>
   )
 }
